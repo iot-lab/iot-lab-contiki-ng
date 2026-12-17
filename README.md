@@ -1,7 +1,7 @@
 Welcome to Contiki-NG for IoT-LAB !
 ==================================
 
-[![Build Status](https://travis-ci.org/iot-lab/iot-lab-contiki-ng.svg?branch=master)](https://travis-ci.org/iot-lab/iot-lab-contiki-ng)
+[![build](https://github.com/iot-lab/iot-lab-contiki-ng/actions/workflows/build.yml/badge.svg)](https://github.com/iot-lab/iot-lab-contiki-ng/actions/workflows/build.yml)
 
 This repository is a port of the official Contiki-NG repository, bringing support for the IoT-LAB platform.
 
@@ -26,6 +26,9 @@ Supported boards (arch/platform/iotlab/ directory):
 The firmware is written in ``build/iotlab/<board>/``, for example
 ``build/iotlab/m3/hello-world.iotlab`` (an ELF file, flashed with
 ``iotlab-node --flash``).
+
+To build the examples used by the IoT-LAB training (as the CI does):
+``tests/build.sh m3`` or ``tests/build.sh a8-m3``.
 
 See this [tutorial](https://www.iot-lab.info/tutorials/contiki-ng-compilation/) for explanations on how to compile default examples on IoT-LAB testbed.
 

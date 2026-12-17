@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ARM_VERSION: 14.2.rel1
+  ARM_SHA256: 62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [m3, a8-m3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Cache the ARM toolchain
+        id: cache-arm
+        uses: actions/cache@v4
+        with:
+          path: ~/arm-gnu-toolchain
+          key: arm-gnu-toolchain-${{ env.ARM_VERSION }}
+
+      - name: Install the ARM toolchain
+        if: steps.cache-arm.outputs.cache-hit != 'true'
+        run: |
+          name=arm-gnu-toolchain-${ARM_VERSION}-x86_64-arm-none-eabi
+          curl -sSL -o /tmp/arm.tar.xz \
+            https://developer.arm.com/-/media/Files/downloads/gnu/${ARM_VERSION}/binrel/${name}.tar.xz
+          echo "${ARM_SHA256}  /tmp/arm.tar.xz" | sha256sum -c
+          mkdir -p ~/arm-gnu-toolchain
+          tar -C ~/arm-gnu-toolchain --strip-components=1 -xf /tmp/arm.tar.xz
+
+      - name: Build the examples
+        run: |
+          export PATH=~/arm-gnu-toolchain/bin:$PATH
+          arm-none-eabi-gcc --version | head -1
+          tests/build.sh ${{ matrix.board }}
