@@ -32,7 +32,7 @@
 #include "flash.h"
 #include "uart_.h"
 #include "unique_id.h"
-#include "random.h"
+#include "openlab-random.h"
 #include "soft_timer.h"
 
 #include "iotlab_uid.h"

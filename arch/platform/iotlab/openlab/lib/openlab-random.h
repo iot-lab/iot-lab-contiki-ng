@@ -24,12 +24,12 @@
  *      Author: Antoine Fraboulet <antoine.fraboulet.at.hikob.com>
  */
 
-#ifndef RANDOM_H_
-#define RANDOM_H_
+#ifndef OPENLAB_RANDOM_H_
+#define OPENLAB_RANDOM_H_
 
 void random_init(unsigned short seed);
 
 unsigned short random_rand16();
 unsigned int   random_rand32();
 
-#endif /* RANDOM_H_ */
+#endif /* OPENLAB_RANDOM_H_ */
