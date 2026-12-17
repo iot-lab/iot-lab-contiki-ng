@@ -49,7 +49,7 @@
  */
 
 #define CLOCK_CONF_SECOND 100
-typedef uint32_t  clock_time_t;
+#define CLOCK_CONF_SIZE 4
 #define RTIMER_CONF_CLOCK_SIZE 2
 
 /* ---------------------------------------- */

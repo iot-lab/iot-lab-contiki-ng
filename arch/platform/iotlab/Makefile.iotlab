@@ -42,7 +42,7 @@ CFLAGS   += -Wall
 ifeq ($(WERROR),1)
   CFLAGS += -Werror
 endif
-CFLAGS   += -Wimplicit -Wpointer-arith
+CFLAGS   += -Wimplicit
 
 CFLAGS   += -DGCC_ARMCM3 -DENABLE_DEBUG=${DEBUG}
 CFLAGS   += -gdwarf-2 -fno-builtin -fsingle-precision-constant
@@ -51,6 +51,16 @@ CFLAGS   += -mno-unaligned-access
 
 # Silent strict-aliasing warning for the moment
 CFLAGS   += -fno-strict-aliasing
+
+# GCC >= 10 defaults to -fno-common, openlab relies on tentative definitions
+CFLAGS   += -fcommon
+
+# Contiki-NG >= 4.5 links object files instead of an archive: drop unused code
+CFLAGS   += -ffunction-sections -fdata-sections
+LDFLAGS  += -Wl,--gc-sections
+
+# os/dev/spi.c (SPI HAL) clashes with openlab stm32/spi.c
+MODULES_SOURCES_EXCLUDES += spi.c
 
 # escape characters conflicts with SLIP
 CFLAGS   += -DNO_DEBUG_COLOR
